@@ -1,0 +1,28 @@
+{
+  "name": "campus-volunteer-hours",
+  "version": "1.0.0",
+  "description": "校园活动志愿工时管理系统 - 校园活动发布、报名、扫码签到、工时核算、申诉与统计",
+  "main": "server.js",
+  "type": "commonjs",
+  "scripts": {
+    "start": "node server.js",
+    "init-db": "node db/init.js",
+    "seed": "node db/seed.js",
+    "reset": "node db/init.js && node db/seed.js",
+    "test": "node tests/e2e.js",
+    "test:publish": "node tests/ui-publish.js",
+    "ui-check": "node scripts/ui-check.js"
+  },
+  "engines": {
+    "node": ">=18"
+  },
+  "dependencies": {
+    "chart.js": "^4.4.7",
+    "exceljs": "^4.4.0",
+    "mysql2": "^3.11.5",
+    "qrcode": "^1.5.4"
+  },
+  "devDependencies": {
+    "puppeteer-core": "^26.3.0"
+  }
+}

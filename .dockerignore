@@ -1,0 +1,9 @@
+# ---------- 构建镜像时忽略的文件 ----------
+node_modules
+tmp
+dist
+docs/screenshots
+.git
+*.log
+*.zip
+public/uploads

@@ -1,0 +1,1 @@
+[shot] 16-admin-appeals :: Waiting for selector `.card` failed

@@ -1,0 +1,43 @@
+# 可选方案：一条命令启动「MySQL + 应用」
+# 用法：docker compose up -d --build   （首次会自动建表并写入演示数据）
+# 停止：docker compose down           保留数据用 down，加 -v 会删除数据库卷
+
+services:
+  db:
+    image: mysql:8.0
+    command: --default-authentication-plugin=mysql_native_password --character-set-server=utf8mb4
+    environment:
+      MYSQL_ROOT_PASSWORD: "123456"
+      MYSQL_DATABASE: campus_volunteer
+      TZ: Asia/Shanghai
+    volumes:
+      - db_data:/var/lib/mysql
+    healthcheck:
+      test: ["CMD", "mysqladmin", "ping", "-h", "127.0.0.1", "-uroot", "-p123456"]
+      interval: 5s
+      timeout: 5s
+      retries: 30
+    restart: unless-stopped
+
+  app:
+    build: .
+    ports:
+      - "3000:3000"
+    environment:
+      DB_HOST: db
+      DB_PORT: "3306"
+      DB_USER: root
+      DB_PASSWORD: "123456"
+      DB_NAME: campus_volunteer
+      # 部署到公网时改成你的域名，例如 https://volunteer.example.edu.cn
+      PUBLIC_BASE_URL: http://localhost:3000
+      SESSION_SECRET: change-me-to-a-random-32-char-string
+    depends_on:
+      db:
+        condition: service_healthy
+    # 首次启动自动建表 + 写入演示数据；已有数据时会重建表，按需注释掉
+    command: sh -c "node db/init.js && node db/seed.js && node server.js"
+    restart: unless-stopped
+
+volumes:
+  db_data:

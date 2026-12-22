@@ -1,0 +1,32 @@
+# 依赖与构建产物
+node_modules/
+.pnpm-store/
+
+# 运行产物
+public/uploads/*
+!public/uploads/.gitkeep
+logs/
+*.log
+tmp/
+temp/
+.cache/
+
+# 本地环境
+.env
+.env.*
+!.env.example
+
+# 编辑器与系统
+.vscode/
+.idea/
+*.swp
+.DS_Store
+Thumbs.db
+
+# 数据库导出（本地数据不入库）
+db/*.local.sql
+*.dmp
+
+# 测试与巡检产物
+docs/screenshots/_tmp/
+coverage/
